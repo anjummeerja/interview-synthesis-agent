@@ -1,5 +1,14 @@
 # AI Interview Evaluation & Candidate Synthesis Agent
 
+## 🚀 Live Demo
+
+Try the application here:
+
+**[Launch AI Interview Synthesis Agent](https://interview-synthesis-agent-eepba28csaasgjspdqcvqx.streamlit.app/)**
+
+**GitHub Repository:** https://github.com/anjummeerja/interview-synthesis-agent
+
+
 An AI-powered multi-agent system that analyzes feedback from multiple technical interviewers, evaluates candidates against standardized competencies, identifies contradictory assessments and unsupported opinions, and generates an evidence-based hiring recommendation.
 
 ## Problem Statement
