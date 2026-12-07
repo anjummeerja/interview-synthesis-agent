@@ -169,3 +169,15 @@ The system is designed to assist interviewers, not replace human decision-making
 ## Disclaimer
 
 This application is a decision-support tool. Final hiring decisions must always be made by authorized human reviewers.
+
+## Safe-Failure Handling
+
+When interview feedback does not contain sufficient evidence to evaluate a competency, the system does not invent a score or assume the candidate is weak or strong.
+
+Instead, it:
+- Marks the competency as "Insufficient Evidence".
+- Leaves the score as N/A.
+- Avoids using unsupported assessments in score reconciliation.
+- Requires human review before making a hiring decision.
+
+This was tested using a sample candidate whose interview feedback covered only limited technical areas. The system returned "Insufficient Evidence" rather than producing an unsupported hiring recommendation.
