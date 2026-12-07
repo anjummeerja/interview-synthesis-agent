@@ -3,17 +3,22 @@ import json
 import re
 
 from langchain_google_genai import ChatGoogleGenerativeAI
-from dotenv import load_dotenv
-
 from models.schemas import InterviewerFeedback
 
-load_dotenv()
+
+# --------------------------------------------------
+# 1. INITIALIZE GEMINI MODEL
+# --------------------------------------------------
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     temperature=0
 )
 
+
+# --------------------------------------------------
+# 2. EXTRACT JSON FROM GEMINI RESPONSE
+# --------------------------------------------------
 
 def extract_json(content):
 
@@ -64,6 +69,13 @@ def extract_json(content):
 
     json_text = content[start:end + 1]
 
+    # Remove accidental bullet characters before JSON properties
+    json_text = re.sub(
+        r'(?m)^([ \t]*)[-*][ \t]+(?="[^"]+"\s*:)',
+        r'\1',
+        json_text
+    )
+
     try:
         return json.loads(json_text)
 
@@ -72,6 +84,10 @@ def extract_json(content):
             f"Gemini returned invalid JSON: {json_text}"
         ) from error
 
+
+# --------------------------------------------------
+# 3. PARSE INTERVIEWER FEEDBACK
+# --------------------------------------------------
 
 def parse_feedback(feedback: InterviewerFeedback):
 
@@ -116,6 +132,9 @@ def parse_feedback(feedback: InterviewerFeedback):
     - Return exactly one valid JSON object.
     - Do not use Markdown code fences.
     - Do not include explanations outside the JSON.
+    - Do not use bullet points before JSON property names.
+    - Ensure all property names and string values use double quotes.
+    - Ensure the JSON contains no trailing commas.
 
     Required JSON structure:
 
